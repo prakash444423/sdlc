@@ -601,28 +601,7 @@ sap.ui.define([
             });
         },
         loadAPI: function () {
-            let API = [{
-                apiKey: "",
-                apiText: ""
-            }, {
-                apiKey: "Bearer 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",
-                apiText: "API 1"
-            }, {
-                apiKey: "Bearer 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",
-                apiText: "API 2"
-            }, {
-                apiKey: "Bearer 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",
-                apiText: "API 3"
-            }, {
-                apiKey: "Bearer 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",
-                apiText: "API 4"
-            }, {
-                apiKey: "Bearer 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",
-                apiText: "API 5"
-            }, {
-                apiKey: "Bearer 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",
-                "apiText": "API 6"
-            }];
+            let API = [];
 
             if (!this._APIDIALOG || !this.API_KEY) {
                 sap.ui.core.Fragment.load({
