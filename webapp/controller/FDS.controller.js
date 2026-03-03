@@ -34,7 +34,7 @@ sap.ui.define([
 
         onInit: async function () {
             this._claudeService = new ClaudeService();
-            this._claudeService.setApiKey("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");  // Your Claude API key
+            this._claudeService.setApiKey("");  // Your Claude API key
             if (!this._snapshotCaptured) {
                 this._defaultState = this.captureDefaultState(this.getView());
                 this._snapshotCaptured = true;   // prevent future captures
