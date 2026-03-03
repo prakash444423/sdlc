@@ -1,0 +1,36 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Popover
+        id="userMenuPopover"
+        placement="Bottom"
+        showHeader="false"
+        horizontalScrolling="false"
+        verticalScrolling="true"
+        contentWidth="220px"
+    >
+        <List id="userList">
+            <StandardListItem
+                id="ls0"
+                title="Profile"
+                icon="sap-icon://employee"
+            />
+            <StandardListItem
+                id="ls1"
+                title="Settings"
+                icon="sap-icon://action-settings"
+            />
+            <StandardListItem
+                id="ls2"
+                title="Help"
+                icon="sap-icon://sys-help"
+            />
+            <StandardListItem
+                id="ls3"
+                title="Logout"
+                icon="sap-icon://log"
+            />
+        </List>
+    </Popover>
+</core:FragmentDefinition>

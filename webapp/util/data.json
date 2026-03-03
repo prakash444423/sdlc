@@ -1,0 +1,209 @@
+{
+  "records": [
+  {
+    "ricefId": "ACR001",
+    "app": 1,
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+  {
+    "ricefId": "ACR002",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+
+  {
+    "ricefId": "ACE001",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+  {
+    "ricefId": "ACE002",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+
+  {
+    "ricefId": "ADI001",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+  {
+    "ricefId": "ADI002",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+
+  {
+    "ricefId": "ADF001",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+  {
+    "ricefId": "ADF002",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+
+  {
+    "ricefId": "BCR001",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+  {
+    "ricefId": "BCR002",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+
+  {
+    "ricefId": "BCE001",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+  {
+    "ricefId": "BCE002",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+
+  {
+    "ricefId": "BDI001",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+  {
+    "ricefId": "BDI002",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+
+  {
+    "ricefId": "BDF001",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  },
+  {
+    "ricefId": "BDF002",
+    "steps": [
+      { "name": "Step 1", "subtitle": "Intake", "status": "Success" },
+      { "name": "Step 2", "subtitle": "FDS", "status": "Information" },
+      { "name": "Step 3", "subtitle": "Prompt", "status": "Information" },
+      { "name": "Step 4", "subtitle": "Generate Code", "status": "Information" },
+      { "name": "Step 5", "subtitle": "Code Review", "status": "Information" },
+      { "name": "Step 6", "subtitle": "Design Update", "status": "Information" },
+      { "name": "Step 7", "subtitle": "Unit Test", "status": "Information" }
+    ]
+  }
+]
+,
+ "steps": [
+    { "title": "Step 1:  Use /cap-gen-app Command", "detail": "Create a risk management app that includes risks and their corresponding mitigations, with each risk linked to a mitigation. Sample data is required. The impact of each risk should range from 1 to 20,000 dollars, but no initial sample value is needed for criticality; instead, it should be calculated based solely on the impact. If the impact of a current risk exceeds 10,000 dollars and is the highest among all risks, set the criticality to 1; otherwise, set it to 2." }
+   
+  ]
+}

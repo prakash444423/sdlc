@@ -1,0 +1,47 @@
+<core:FragmentDefinition
+    xmlns:form="sap.ui.layout.form"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="apiDialog"
+        title="API List"
+    >
+        <Panel id="apiPan">
+            <form:SimpleForm id="apiForm">
+                <Label
+                    id="apiLab"
+                    required="true"
+                    text="Select API"
+                    design="Bold"
+                />
+                <Select
+                    id="apiSelect"
+                    items="{path: '/'}"
+                >
+                    <core:ListItem
+                        id="lis1"
+                        key="{apiKey}"
+                        text="{apiText}"
+                    />
+                </Select>
+            </form:SimpleForm>
+        </Panel>
+        <beginButton>
+            <Button
+                id="okBtn"
+                text="SAVE"
+                class="greenbtn"
+                press="onAPISelect"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                id="closeBtn"
+                text="CLOSE"
+                class="redbtn"
+                press="onAPIClose"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

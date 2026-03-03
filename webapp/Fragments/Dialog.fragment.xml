@@ -1,0 +1,28 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="_IDGenDialog"
+        title="System Message!"
+        icon="sap-icon://message-warning"
+        contentWidth="20rem"
+        verticalScrolling="false"
+        state="Warning"
+    >
+        <buttons>
+            <Button
+                id="_IDGenButton"
+                text="CLOSE"
+                class="redbtn"
+                press="onDialogClose"
+            />
+        </buttons>
+        <IllustratedMessage
+            id="_IDGenIllustratedMessage2"
+            title="Please Select Platform and Process Area."
+            description=""
+            illustrationType="sapIllus-FilteringColumns"
+        />
+    </Dialog>
+</core:FragmentDefinition>

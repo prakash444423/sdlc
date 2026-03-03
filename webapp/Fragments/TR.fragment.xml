@@ -1,0 +1,77 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <TableSelectDialog
+        id="trNum"
+        title="Select Transport Request"
+        confirm="select"
+        search="onTRSearch"
+        items="{ path : '/Z_TR_HDR_SRV', sorter : { path : 'as4date', descending : true } }"
+    >
+        <ColumnListItem id="_IDGenColumnListItem3">
+            <Text
+                id="_IDGenText140"
+                text="{strkorr}"
+            />
+            <Text
+                id="_IDGenText141"
+                text="{as4user}"
+            />
+            <Text
+                id="_IDGenText142"
+                text="{trstatus}"
+            />
+            <Text
+                id="_IDGenText143"
+                text="{as4date}"
+            />
+            <!-- <Text
+                id="_IDGenText144"
+                text="{as4time}"
+            /> -->
+        </ColumnListItem>
+        <columns>
+            <Column id="trC">
+                <header>
+                    <Text
+                        id="_IDGenText145"
+                        text="Transport Request"
+                    />
+                </header>
+            </Column>
+            <Column id="trC0">
+                <header>
+                    <Text
+                        id="_IDGenText146"
+                        text="Owner"
+                    />
+                </header>
+            </Column>
+            <Column id="trC1">
+                <header>
+                    <Text
+                        id="_IDGenText147"
+                        text="Status"
+                    />
+                </header>
+            </Column>
+            <Column id="trC2">
+                <header>
+                    <Text
+                        id="_IDGenText148"
+                        text="Last Changed On"
+                    />
+                </header>
+            </Column>
+            <!-- <Column id="trC3">
+                <header>
+                    <Text
+                        id="_IDGenText149"
+                        text="Last Changed At"
+                    />
+                </header>
+            </Column> -->
+        </columns>
+    </TableSelectDialog>
+</core:FragmentDefinition>

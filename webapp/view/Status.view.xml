@@ -1,0 +1,41 @@
+<mvc:View
+    controllerName="zsdlctool.controller.Status"
+    xmlns:table="sap.ui.table"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    xmlns:tnt="sap.tnt"
+    xmlns:codeeditor="sap.ui.codeeditor"
+    xmlns:unified="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <f:DynamicPage id="status">
+        <f:title>
+            <f:DynamicPageTitle id="_IDGenDynamicPageTitle">
+                <f:heading>
+                    <Title
+                        id="ricefTitle"
+                        text="Ricef ID: {detail>/ricefId}"
+                    />
+                </f:heading>
+                <f:breadcrumbs>
+						<Breadcrumbs id="_IDGenBreadcrumbs1" currentLocationText="Status">
+							<Link id="_IDGenLink1" text="Dashboard" icon="sap-icon://bbyd-dashboard" press="onNavigateToDashboard"/>
+						</Breadcrumbs>
+                </f:breadcrumbs>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader id="dPgHdr">
+                
+            </f:DynamicPageHeader>
+            
+        </f:header>
+        <f:content>
+        <core:HTML id="railSvg" />
+        </f:content>
+        
+    </f:DynamicPage>
+</mvc:View>

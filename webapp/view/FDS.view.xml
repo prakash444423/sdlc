@@ -1,0 +1,1183 @@
+<mvc:View
+    xmlns:table="sap.ui.table"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    xmlns:tnt="sap.tnt"
+    xmlns:codeeditor="sap.ui.codeeditor"
+    xmlns:unified="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form"
+    controllerName="zsdlctool.controller.FDS"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <App id="apps">
+        <Page
+            id="fds"
+            showNavButton="true"
+            title="SDLC Life Cycle"
+            titleAlignment="Center"
+            navButtonPress="onNavigateToHome"
+            class="page"
+        >
+            <headerContent>
+                <Button
+                    id="openAPI"
+                    text="Open API"
+                    press="loadAPI"
+                    icon="sap-icon://connected"
+                    class="bluebtn"
+                />
+                <Select
+                    id="themeSelector"
+                    change=".onThemeChange"
+                    visible="false"
+                >
+                    <items>
+                        <core:Item
+                            id="_IDGenItem32"
+                            key=""
+                            text="Default"
+                        />
+                        <core:Item
+                            id="_IDGenItem33"
+                            key="sap_fiori_3"
+                            text="Light Theme"
+                        />
+                        <core:Item
+                            id="_IDGenItem34"
+                            key="sap_fiori_3_dark"
+                            text="Dark Theme"
+                        />
+                        <core:Item
+                            id="_IDGenItem35"
+                            key="sap_fiori_3_hcb"
+                            text="High Contrast Black"
+                        />
+                        <core:Item
+                            id="_IDGenItem36"
+                            key="sap_fiori_3_hcw"
+                            text="High Contrast White"
+                        />
+                    </items>
+                </Select>
+            </headerContent>
+
+            <content>
+             <!-- <MessageStrip
+                id="apiNote"
+                text="If the API call fails, click the 'Open API' button in the top-right corner and select a new API."
+                type="Warning"
+                showIcon="true"
+                showCloseButton="false"
+                class="sapUiSmallMarginBottom sapUiTinyMargin"
+            /> -->
+                <!-- IconTabBar: A control that allows switching between different tabs, each representing a different section of content -->
+                <IconTabBar
+                    id="processTab"
+                    expandable="false"
+                    headerMode="Inline"
+                    backgroundDesign="Transparent"
+                    class=""
+                >
+                    <items>
+                        <IconTabFilter
+                            id="fdsTab"
+                            text="FDS"
+                            key="FDS"
+                            icon="sap-icon://doc-attachment"
+                        >
+                            <Panel
+                                id="fdsPanel"
+                                backgroundDesign="Transparent"
+                                class=""
+                            >
+                                <OverflowToolbar
+                                    id="_IDGenOverflowToolbar4"
+                                    class="toolHeader"
+                                >
+                                    <core:Icon
+                                        id="promIcn"
+                                        src="sap-icon://source-code"
+                                        size="2rem"
+                                        color="#0057d2"
+                                        backgroundColor=""
+                                    />
+                                    <Title
+                                        id="promGenTitle"
+                                        text="Prompt Generation"
+                                    />
+                                    <ToolbarSpacer id="fileSpace" />
+
+                                    <Button
+                                        id="_IDGenButton45"
+                                        text="Generate Prompt"
+                                        press="onSendMessage"
+                                        class="Create"
+                                    />
+                                </OverflowToolbar>
+
+                                <form:SimpleForm
+                                    id="fileForm"
+                                    editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="4"
+                                    labelSpanL="3"
+                                    labelSpanM="4"
+                                    labelSpanS="12"
+                                    adjustLabelSpan="false"
+                                    emptySpanXL="0"
+                                    emptySpanL="4"
+                                    emptySpanM="0"
+                                    emptySpanS="0"
+                                    columnsXL="2"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    singleContainerFullSize="false"
+                                >
+                                    <Label
+                                        id="selFIle"
+                                        text="Select File"
+                                        required="true"
+                                        design="Bold"
+                                        class=""
+                                    />
+                                    <unified:FileUploader
+                                        id="fileUploader"
+                                        name="file"
+                                        uploadOnChange="false"
+                                        multiple="false"
+                                        change="onFileSelected"
+                                        placeholder="Choose Files"
+                                        icon="sap-icon://internet-browser"
+                                        buttonText="Browse File"
+                                        fileType="pdf,doc,docx"
+                                        sameFilenameAllowed="true"
+                                        buttonOnly="true"
+                                        class="bluebtn"
+                                    />
+                                    <Label
+                                        id="selLab"
+                                        design="Bold"
+                                        class="sapUiTinyMarginTop"
+                                        text="Selected File"
+                                    />
+                                    <List
+                                        id="fileList"
+                                        mode="Delete"
+                                        class="list sapUiTinyMarginTop"
+                                        visible="false"
+                                        modeAnimationOn="true"
+                                    >
+                                        <StandardListItem
+                                            id="list"
+                                            type="Active"
+                                            selected="true"
+                                            adaptTitleSize="true"
+                                        />
+                                    </List>
+                                    <Label
+                                        id="_IDGenLabel59"
+                                        text="Select System"
+                                        required="true"
+                                        class=""
+                                        design="Bold"
+                                    />
+                                    <RadioButtonGroup
+                                        id="radio"
+                                        selectedIndex="-1"
+                                        columns="2"
+                                        select="onRadioSelect"
+                                    >
+                                        <buttons>
+                                            <RadioButton
+                                                id="s4"
+                                                text="S4 Application"
+                                            />
+                                            <RadioButton
+                                                id="cap"
+                                                text="CAPM Application"
+                                            />
+                                        </buttons>
+                                    </RadioButtonGroup>
+                                    <Label
+                                        id="txtLabel"
+                                        text="Please Enter Your Comand"
+                                        required="true"
+                                        class=""
+                                        design="Bold"
+                                    />
+                                    <TextArea
+                                        id="userPromp"
+                                        rows="4"
+                                        visible="false"
+                                        value="give me prompt to generate the fiori elements applicaton based on provided design documen."
+                                    />
+                                    <Label
+                                        id="txtLabelPrompt"
+                                        text=""
+                                        class="sapUiTinyMarginTop"
+                                        design="Bold"
+                                    />
+
+                                    <tnt:InfoLabel
+                                        id="infLabel"
+                                        colorScheme="6"
+                                        text="Please find Your Prompt Below"
+                                        width="100%"
+                                        visible="true"
+                                        class="sapUiTinyMarginTop"
+                                    />
+
+                                    <Button
+                                        id="copyPrompt"
+                                        icon="sap-icon://copy"
+                                        text="Accept &amp; Copy"
+                                        press="copyPrompt"
+                                        class="greenbtn"
+                                        enabled="false"
+                                    >
+                                        <layoutData>
+                                            <layout:GridData
+                                                id="_IDGenGridData"
+                                                span="XL2 L1 M3 S4"
+                                            />
+                                        </layoutData>
+                                    </Button>
+                                </form:SimpleForm>
+                                <List
+                                    id="_IDGenList"
+                                    visible="false"
+                                    headerText="Prompt"
+                                >
+                                    <StandardListItem
+                                        id="f"
+                                        title="{steps>title}"
+                                        description="{steps>detail}"
+                                        wrapping="true"
+                                    />
+                                </List>
+
+                                <FormattedText id="promptText" />
+                            </Panel>
+                        </IconTabFilter>
+
+                        <IconTabFilter
+                            id="promptTab"
+                            text="Prompt"
+                            key="Prompt"
+                            icon="sap-icon://syntax"
+                        >
+                            <f:SidePanel id="sideProm" sidePanelPosition="Left" actionBarExpanded="true">
+                                <f:items>
+                                    <f:SidePanelItem id="i">
+                                        <VBox
+                                            id="prBox"
+                                            class=""
+                                            width="100%"
+                                        >
+                                            <FlexBox
+                                                id="promBox"
+                                                alignItems="End"
+                                                justifyContent="End"
+                                            >
+                                                <Button
+                                                    id="promBut"
+                                                    text="Generate Code"
+                                                    press="onGenerateCode"
+                                                    class="bluebtn"
+                                                />
+                                            </FlexBox>
+                                            <TextArea
+                                                id="text"
+                                                rows="21"
+                                                width="100%"
+                                                placeholder="Paste your Prompt here.. and glick on generate code"
+                                            />
+                                        </VBox>
+                                    </f:SidePanelItem>
+                                </f:items>
+                                <f:mainContent>
+                                    <Panel id="s4Split" backgroundDesign="Transparent" class="">
+                                        <VBox
+                                            id="formText"
+                                        >
+                                            <HBox
+                                                id="accBox"
+                                                alignItems="End"
+                                                justifyContent="SpaceBetween"
+                                            >
+                                             <Title
+                                                    id="codeTit"
+                                                    text="Your Code"
+                                                    titleStyle="H4"
+                                                    class="txt"
+                                                />
+                                                <Button
+                                                    id="promBust"
+                                                    text="Accept &amp; Copy"
+                                                    press="onCodeAccept"
+                                                    class="greenbtn"
+                                                    enabled="false"
+                                                />
+                                            </HBox>
+                                            <codeeditor:CodeEditor
+                                                id="genCode"
+                                                type="sql"
+                                                width="100%"
+                                                height="30rem"
+                                            />
+                                            <FormattedText
+                                                visible="false"
+                                                id="codeText"
+                                            />
+                                        </VBox>
+                                    </Panel>
+                                </f:mainContent>
+                            </f:SidePanel>
+                        </IconTabFilter>
+
+                        <IconTabFilter
+                            id="codeTab"
+                            text="Code"
+                            icon="sap-icon://source-code"
+                            visible="false"
+                        >
+                            <Panel id="codePan">
+                                <!-- <FormattedText id="codeText" /> -->
+                            </Panel>
+                        </IconTabFilter>
+
+                        <IconTabFilter
+                            id="reviewTab"
+                            text="Code Review"
+                            icon="sap-icon://my-view"
+                            key="Code Review"
+                        >
+                            <SplitApp id="sapApp"  class ="page">
+                                <masterPages>
+                                    <VBox id="trForm">
+                                        <MessageStrip
+                                            id="msg"
+                                            class="sapUiTinyMargin"
+                                            showIcon="true"
+                                            text="Press Enter To Search."
+                                            type="Information"
+                                        />
+                                        <form:SimpleForm id="formTR">
+                                            <Label
+                                                id="tr"
+                                                text="Transport Request"
+                                                required="true"
+                                            />
+                                            <Input
+                                                id="trHelp"
+                                                valueHelpRequest="dialog"
+                                                showValueHelp="false"
+                                                value="A4HK902103"
+                                                submit="onTRSubmit"
+                                            />
+                                        </form:SimpleForm>
+                                        <VBox
+                                            id="s4ValidBox"
+                                            class="sapUiSmallMargin"
+                                            visible="false"
+                                        >
+                                            <!-- ATC -->
+                                            <HBox
+                                                id="_IDGenHBox54"
+                                                class="sapUiSmallMarginBottom"
+                                            >
+                                                <Label
+                                                    id="_IDGenLabel54"
+                                                    text="ATC"
+                                                    width="200px"
+                                                    design="Bold"
+                                                    required="true"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                                <Button
+                                                    id="_IDGenButton52"
+                                                    text="Check"
+                                                    class="bluebtn"
+                                                    press=".onAtcCheck"
+                                                />
+                                                <core:Icon
+                                                    id="_IDGenIcon26"
+                                                    src="sap-icon://accept"
+                                                    color="green"
+                                                    size="1.5rem"
+                                                    class="sapUiSmallMarginBegin"
+                                                    visible="false"
+                                                />
+                                            </HBox>
+
+                                            <!-- Code Profiler -->
+                                            <HBox
+                                                id="_IDGenHBox55"
+                                                class="sapUiSmallMarginBottom"
+                                            >
+                                                <Label
+                                                    id="_IDGenLabel55"
+                                                    text="Code Profiler"
+                                                    width="200px"
+                                                    design="Bold"
+                                                    required="true"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                                <Button
+                                                    id="_IDGenButton53"
+                                                    text="Check"
+                                                    class="bluebtn"
+                                                    press=".onProfilerCheck"
+                                                />
+                                                <core:Icon
+                                                    id="_IDGenIcon28"
+                                                    src="sap-icon://accept"
+                                                    color="green"
+                                                    size="1.5rem"
+                                                    visible="false"
+                                                    class="sapUiSmallMarginBegin"
+                                                />
+                                            </HBox>
+
+                                            <!-- ODR -->
+                                            <HBox
+                                                id="_IDGenHBox56"
+                                                class="sapUiSmallMarginBottom"
+                                            >
+                                                <Label
+                                                    id="_IDGenLabel56"
+                                                    text="ODR"
+                                                    width="200px"
+                                                    design="Bold"
+                                                    required="true"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                                <Button
+                                                    id="_IDGenButton54"
+                                                    text="Check"
+                                                    class="bluebtn"
+                                                    press=".onOdrCheck"
+                                                />
+                                                <core:Icon
+                                                    id="_IDGenIcon29"
+                                                    src="sap-icon://accept"
+                                                    color="green"
+                                                    size="1.5rem"
+                                                    visible="false"
+                                                    class="sapUiSmallMarginBegin"
+                                                />
+                                            </HBox>
+
+                                            <!-- DB Trigger -->
+                                            <HBox
+                                                id="_IDGenHBox59"
+                                                class="sapUiSmallMarginBottom"
+                                            >
+                                                <Label
+                                                    id="_IDGenLabel58"
+                                                    text="DB Trigger"
+                                                    width="200px"
+                                                    design="Bold"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                                <Button
+                                                    id="_IDGenButton56"
+                                                    text="Check"
+                                                    class="bluebtn"
+                                                    press=".onPDBTriggerCheck"
+                                                />
+                                                <core:Icon
+                                                    id="_IDGenIcon31"
+                                                    src="sap-icon://accept"
+                                                    color="green"
+                                                    size="1.5rem"
+                                                    visible="false"
+                                                    class="sapUiSmallMarginBegin"
+                                                />
+                                            </HBox>
+
+                                            <!-- Peer Review -->
+                                            <HBox
+                                                id="_IDGenHBox58"
+                                                class="sapUiSmallMarginBottom"
+                                            >
+                                                <Label
+                                                    id="_IDGenLabel57"
+                                                    text="Peer Review Form"
+                                                    width="200px"
+                                                    design="Bold"
+                                                    required="true"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                                <Button
+                                                    id="_IDGenButton55"
+                                                    text="Check"
+                                                    class="bluebtn"
+                                                    press=".onPreviewPeerReviewPDF"
+                                                />
+                                                <core:Icon
+                                                    id="_IDGenIcon30"
+                                                    src="sap-icon://accept"
+                                                    color="green"
+                                                    size="1.5rem"
+                                                    visible="false"
+                                                    class="sapUiSmallMarginBegin"
+                                                />
+                                            </HBox>
+                                        </VBox>
+                                    </VBox>
+                                </masterPages>
+                                <detailPages>
+                                    <NavContainer id="nav">
+                                        <pages>
+                                            <Page
+                                                id="msgPageWrapper"
+                                                showHeader="false"
+                                                backgroundDesign="Transparent"
+                                            />
+                                            <Page id="odrPage" backgroundDesign="Transparent">
+                                                <customHeader>
+                                                    <OverflowToolbar
+                                                        id="_IDGenOverflowToolbar5"
+                                                    >
+                                                        <Title
+                                                            id="_IDGenTitle39"
+                                                            text="Total Record (s): {second>/ODR}"
+                                                            class="txt"
+                                                        />
+                                                        <ToolbarSpacer
+                                                            id="_IDGenToolbarSpacer7"
+                                                        />
+                                                        <Button
+                                                            id="_IDGenButton57"
+                                                            text="VERIFY"
+                                                            class="filter"
+                                                            press="validate('_IDGenButton54')"
+                                                        />
+                                                    </OverflowToolbar>
+                                                </customHeader>
+                                                <IconTabBar
+                                                    id="abap"
+                                                    backgroundDesign="Transparent"
+                                                    enableTabReordering="false"
+                                                    headerMode="Inline"
+                                                    tabDensityMode="Compact"
+                                                    expandable="false"
+                                                    expanded="true"
+                                                    class="iconTab"
+                                                >
+                                                    <items>
+                                                        <IconTabFilter
+                                                            id="cross"
+                                                            text="Cross Reference"
+                                                            class="cRef"
+                                                            icon="sap-icon://high-priority"
+                                                            iconColor="Negative"
+                                                        >
+                                                            <content>
+                                                                <Panel
+                                                                    id="crosspanel"
+                                                                    backgroundDesign="Transparent"
+                                                                    class=""
+                                                                >
+                                                                    <table:Table
+                                                                        id="_IDGenTable"
+                                                                        class="table1"
+                                                                        selectionMode="None"
+                                                                        enableSelectAll="false"
+                                                                    />
+                                                                </Panel>
+                                                            </content>
+                                                        </IconTabFilter>
+                                                        <IconTabFilter
+                                                            id="seqCheck"
+                                                            text="Sequence Check"
+                                                            icon="sap-icon://accept"
+                                                            iconColor="Positive"
+                                                        />
+                                                        <IconTabFilter
+                                                            id="crsRel"
+                                                            text="Cross Release"
+                                                            icon="sap-icon://accept"
+                                                            iconColor="Positive"
+                                                        />
+                                                        <IconTabFilter
+                                                            id="iTSS"
+                                                            text="Import Time In Source System"
+                                                            icon="sap-icon://hint"
+                                                            iconColor="Positive"
+                                                        />
+                                                        <IconTabFilter
+                                                            id="oIc"
+                                                            text="Online Import Check"
+                                                            icon="sap-icon://accept"
+                                                            iconColor="Positive"
+                                                        />
+                                                    </items>
+                                                </IconTabBar>
+                                            </Page>
+                                            <Page
+                                                id="atcPage"
+                                                backgroundDesign="Transparent"
+                                                showHeader="false"
+                                                
+                                            >
+                                                <Panel id="atcPanel" backgroundDesign="Transparent" class="">
+                                                    <table:Table
+                                                        id="atcTable"
+                                                        class="table1"
+                                                        selectionMode="None"
+                                                        enableSelectAll="false"
+                                                     > 
+                                                     <table:extension>
+                                                      <OverflowToolbar
+                                                        id="atcTool"
+                                                        design="Transparent"
+                                                    >
+                                                        <Title
+                                                            id="total"
+                                                            text="Total Record(s): {second>/ATC}"
+                                                            class="txt"
+                                                        />
+                                                        <ToolbarSpacer
+                                                            id="atcSpace"
+                                                        />
+                                                        <Button
+                                                            id="atcVerify"
+                                                            text="VERIFY"
+                                                            class="filter"
+                                                            press="validate('_IDGenButton52')"
+                                                        />
+                                                    </OverflowToolbar>
+                                                     </table:extension>
+                                                     </table:Table>
+                                                </Panel>
+                                            </Page>
+                                            <Page id="codePage" backgroundDesign="Transparent">
+                                                <customHeader>
+                                                    <OverflowToolbar
+                                                        id="_IDGenOverflowToolbar7"
+                                                    >
+                                                        <Title
+                                                            id="_IDGenTitle44"
+                                                            text="Total Record (s): {second>/Profiler}"
+                                                            class="txt"
+                                                        />
+                                                        <ToolbarSpacer
+                                                            id="_IDGenToolbarSpacer8"
+                                                        />
+                                                        <Button
+                                                            id="_IDGenButton60"
+                                                            text="VERIFY"
+                                                            class="filter"
+                                                            press="validate('_IDGenButton53')"
+                                                        />
+                                                    </OverflowToolbar>
+                                                </customHeader>
+                                                <Panel id="codePanel" backgroundDesign="Transparent" class="panel">
+                                                    <table:Table
+                                                        id="findingTable"
+                                                        selectionMode="None"
+                                                        width="100%"
+                                                        class="table1"
+                                                    />
+                                                </Panel>
+                                            </Page>
+                                            <Page
+                                                id="peerPage"
+                                                backgroundDesign="Transparent"
+                                                
+                                            >
+                                                <customHeader>
+                                                    <OverflowToolbar
+                                                        id="_IDGenOverflowToolbar9"
+                                                    >
+                                                        <Title
+                                                            id="_IDGenTitle45"
+                                                            text="Peer Review Form"
+                                                            class="txt"
+                                                        />
+                                                        <ToolbarSpacer
+                                                            id="_IDGenToolbarSpacer9"
+                                                        />
+                                                        <Button
+                                                            id="_IDGenButton59"
+                                                            text="VERIFY"
+                                                            class="filter"
+                                                            press="validate('_IDGenButton55')"
+                                                        />
+                                                    </OverflowToolbar>
+                                                </customHeader>
+                                                <VBox id="peerPanel">
+                                                    <PDFViewer
+                                                        id="peerPdf"
+                                                        showDownloadButton="false"
+                                                        isTrustedSource="true"
+                                                        visible="false"
+                                                    />
+                                                    <core:HTML
+                                                        id="pdfContainer"
+                                                    />
+                                                </VBox>
+                                            </Page>
+                                        </pages>
+                                    </NavContainer>
+                                </detailPages>
+                            </SplitApp>
+
+                            <Panel
+                                id="j"
+                                headerText="Git Hub Reporitories"
+                                visible="false"
+                                backgroundDesign="Transparent"
+                            >
+                                <FlexBox
+                                    id="codeFBox"
+                                    justifyContent="Center"
+                                    alignContent="Center"
+                                    alignItems="Center"
+                                >
+                                    <VBox
+                                        id="gitBox"
+                                        alignItems="Start"
+                                        justifyContent="SpaceBetween"
+                                    >
+                                        <Label
+                                            id="selLbl"
+                                            text="Select Repository"
+                                            design="Bold"
+                                            required="true"
+                                        />
+                                        <ComboBox
+                                            id="repo"
+                                            placeholder="Please Select the Repository"
+                                            width="400px"
+                                            selectionChange="onRepoSelected"
+                                            items="{
+                                    path: '/'
+				                    }"
+                                        >
+                                            <items>
+                                                <core:ListItem
+                                                    id="itms0"
+                                                    text=""
+                                                    key=""
+                                                />
+                                                <core:ListItem
+                                                    id="itms1"
+                                                    text="{name}"
+                                                    key="{name}"
+                                                />
+                                            </items>
+                                        </ComboBox>
+                                        <Label
+                                            id="gitLbl"
+                                            text="Git Hub URL"
+                                            design="Bold"
+                                            class="sapUiTinyMarginTop"
+                                            required="true"
+                                        />
+                                        <Input
+                                            id="repoUrlInput"
+                                            placeholder="https://github.com/prakash444423/"
+                                            value=""
+                                            width="400px"
+                                            editable="false"
+                                        />
+
+                                        <Button
+                                            id="_IDGenButton48"
+                                            text="Load Repository"
+                                            press=".onLoadGitHubRepo"
+                                            width="400px"
+                                            class="bluebtn sapUiTinyMarginTop"
+                                        />
+                                    </VBox>
+                                </FlexBox>
+                            </Panel>
+                        </IconTabFilter>
+
+                        <IconTabFilter
+                            id="pseudoTab"
+                            text="Design Update"
+                            key="Design Update"
+                            icon="sap-icon://document-text"
+                        >
+                            <SplitApp id="spl">
+                                <masterPages>
+                                    <VBox
+                                        id="pseudoBox"
+                                        width="100%"
+                                    >
+                                        <FlexBox
+                                            id="pseudoBtnFlex"
+                                            alignItems="End"
+                                            justifyContent="End"
+                                        >
+                                            <Button
+                                                id="_IDGenButton49"
+                                                text="Design Update"
+                                                class="bluebtn"
+                                                press=".onGeneratePseudoCode"
+                                            />
+                                        </FlexBox>
+                                        <TextArea
+                                            id="pseudo"
+                                            width="100%"
+                                            rows="10"
+                                        />
+                                    </VBox>
+                                </masterPages>
+                                <detailPages>
+                                    <Panel
+                                        id="pseCodePan"
+                                        height="100%"
+                                        backgroundDesign="Transparent"
+                                    >
+                                        <FlexBox
+                                            id="panCodeBtn"
+                                            alignItems="End"
+                                            justifyContent="End"
+                                        >
+                                            <Button
+                                                id="pseudoAccept"
+                                                text="Accept &amp; Copy"
+                                                class="greenbtn"
+                                                press="onPseudoAccept"
+                                                enabled="false"
+                                            />
+                                        </FlexBox>
+                                        <codeeditor:CodeEditor
+                                            id="pscodeText"
+                                            type="text"
+                                        />
+                                    </Panel>
+                                </detailPages>
+                            </SplitApp>
+                            <!-- <f:FlexibleColumnLayout id="flx" layout="TwoColumnsMidExpanded" >
+                                <f:beginColumnPages>
+                                <Panel id="pseudoPanel">
+                                
+                                </Panel>
+                                    
+                                </f:beginColumnPages>
+                                <f:midColumnPages>
+                                
+                               
+                                    
+                                </f:midColumnPages>
+                            </f:FlexibleColumnLayout> -->
+                        </IconTabFilter>
+
+                        <IconTabFilter
+                            id="unitTab"
+                            text="Unit Testing"
+                            icon="sap-icon://order-status"
+                            key="Unit Test"
+                        >
+                            <SplitApp id="tCase">
+                                <masterPages>
+                                    <VBox
+                                        id="tCaseBox"
+                                        width="100%"
+                                    >
+                                        <FlexBox
+                                            id="tCFBox"
+                                            alignItems="End"
+                                            justifyContent="End"
+                                        >
+                                            <Button
+                                                id="getCode"
+                                                press="onGenerateTestCases"
+                                                text="Generate Test Cases"
+                                                class="bluebtn"
+                                            />
+                                        </FlexBox>
+                                        <TextArea
+                                            id="tstCase"
+                                            rows="15"
+                                            width="100%"
+                                        />
+                                    </VBox>
+                                </masterPages>
+                                <detailPages>
+                                    <!-- Hidden HTML for PDF rendering -->
+                                    <VBox
+                                        id="tcPdf"
+                                        width="100%"
+                                    >
+                                        <FlexBox
+                                            id="tcaseBox"
+                                            alignItems="End"
+                                            justifyContent="End"
+                                        >
+                                            <Button
+                                                id="tCaseAccept"
+                                                text="Accept"
+                                                class="greenbtn"
+                                                press="onTcAccept"
+                                            />
+                                        </FlexBox>
+                                        <core:HTML id="testCaseContainer" />
+                                    </VBox>
+
+                                    <!-- PDF Preview -->
+                                </detailPages>
+                            </SplitApp>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+            </content>
+        </Page>
+        <Page
+            id="treePage"
+            showNavButton="true"
+            title="Code Validator"
+            titleAlignment="Center"
+            navButtonPress="back"
+            class="page"
+        >
+            <f:SidePanel
+                id="sPan"
+                sidePanelPosition="Left"
+                actionBarExpanded="true"
+                class="side"
+            >
+                <f:items>
+                    <f:SidePanelItem
+                        id="spanI"
+                        text="Project Structure"
+                        icon="sap-icon://tree"
+                    >
+                        <Tree
+                            class="tree"
+                            id="projectTree"
+                            items="{
+                                                        path: '/nodes',
+                                                        parameters: { arrayNames: ['nodes'] }
+                                                    }"
+                            mode="SingleSelectMaster"
+                            includeItemInSelection="true"
+                            itemPress=".onFileSelect"
+                        >
+                            <StandardTreeItem
+                                id="_IDGenStandardTreeItem"
+                                title="{name}"
+                                type="Active"
+                                icon="{= ${type} === 'folder' ? '/images/folder.png' : 'sap-icon://document-text'}"
+                            />
+                        </Tree>
+                    </f:SidePanelItem>
+                </f:items>
+                <f:mainContent>
+                    <Panel id="codePans">
+                        <headerToolbar>
+                            <OverflowToolbar id="capmtool">
+                                <Title
+                                    id="selectedFile"
+                                    text="Select a file to preview"
+                                    class="txt"
+                                    titleStyle="H3"
+                                />
+                                <ToolbarSpacer id="capmSpacer" />
+                                <Button
+                                    id="vButton"
+                                    text="Validate"
+                                    class="orangebtn"
+                                    press="onValidateCode"
+                                    icon="sap-icon://validate"
+                                />
+                                <Button
+                                    id="_IDGenButton62"
+                                    text="CAPM Peer Review"
+                                    class="bluebtn"
+                                    icon="sap-icon://approvals"
+                                    press=".capmPeerReview"
+                                />
+                                <Button
+                                    id="_IDGenButton47"
+                                    text="Design Update"
+                                    press=".onGenerateWholeProjectPseudoCode"
+                                    icon="sap-icon://business-by-design"
+                                    class="greenbtn"
+                                />
+                                <Button
+                                    id="_IDGenButton64"
+                                    text="Perform Unit Tests"
+                                    press=".onGenerateWholeProjectPseudoCode('unit')"
+                                    class="redbtn"
+                                    icon="sap-icon://customer-view"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <!-- <HBox
+                            id="validateBox"
+                            justifyContent="SpaceBetween"
+                        >
+                            
+                            <ActionSheet
+                                id="actions"
+                                title="Actions"
+                                placement="Bottom"
+                            >
+                                <buttons>
+                                    
+                                </buttons>
+                            </ActionSheet>
+                        </HBox> -->
+
+                        <codeeditor:CodeEditor
+                            id="code"
+                            width="100%"
+                            type="text"
+                            value="(No file selected yet)"
+                            syntaxHints="true"
+                        />
+                    </Panel>
+                </f:mainContent>
+            </f:SidePanel>
+        </Page>
+        <!-- Validation Results Dialog -->
+        <Dialog
+            id="validationDialog"
+            title="Code Validation Results"
+            stretch="true"
+            draggable="true"
+            resizable="true"
+        >
+            <!-- <customHeader>
+                <OverflowToolbar id="dialogTool">
+                <ToolbarSpacer id="fgb"></ToolbarSpacer>
+                <Title id="validTitle" text="Code Validation Results" titleStyle="H3"/>
+                    <ToolbarSpacer id="diaSpace" />
+                    
+                </OverflowToolbar>
+            </customHeader> -->
+            <VBox
+                id="validationContent"
+                class="sapUiSmallMargin"
+            >
+                <!-- 🔥 Show file counter + current filename -->
+                <Text
+                    id="validationStatusText"
+                    text="Preparing validation..."
+                    class="sapUiSmallMarginBottom"
+                />
+
+                <ProgressIndicator
+                    id="progressBar"
+                    displayValue="0%"
+                    percentValue="0"
+                    state="Information"
+                    width="100%"
+                />
+                <table:Table
+                    id="resultsTable"
+                    rows="{/results}"
+                    width="100%"
+                    selectionMode="None"
+                    enableColumnReordering="true"
+                    xmlns:table="sap.ui.table"
+                    class="table"
+                >
+                    <!-- File Name -->
+                    <table:Column
+                        id="_IDGenColumn25"
+                        width="250px"
+                    >
+                        <Label
+                            id="_IDGenLabel45"
+                            text="File Name"
+                        />
+                        <table:template>
+                            <Text
+                                id="_IDGenText125"
+                                text="{fileName}"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Folder -->
+                    <table:Column
+                        id="_IDGenColumn26"
+                        width="120px"
+                    >
+                        <Label
+                            id="_IDGenLabel46"
+                            text="Folder"
+                        />
+                        <table:template>
+                            <Text
+                                id="_IDGenText131"
+                                text="{folder}"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Criticality -->
+                    <table:Column
+                        id="_IDGenColumn10"
+                        width="150px"
+                    >
+                        <Label
+                            id="_IDGenLabel47"
+                            text="Criticality"
+                        />
+                        <table:template>
+                            <ObjectStatus
+                                id="_IDGenObjectStatus20"
+                                text="{criticality}"
+                                icon="{path: 'criticality', formatter: '.formatter.criticalityIcon'}"
+                                state="{path: 'criticality', formatter: '.formatter.criticalityState'}"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Line Number -->
+                    <table:Column
+                        id="_IDGenColumn28"
+                        width="80px"
+                    >
+                        <Label
+                            id="_IDGenLabel48"
+                            text="Line"
+                        />
+                        <table:template>
+                            <Text
+                                id="_IDGenText132"
+                                text="{line}"
+                            />
+                        </table:template>
+                    </table:Column>
+
+                    <!-- Message -->
+                    <table:Column id="_IDGenColumn29">
+                        <Label
+                            id="_IDGenLabel49"
+                            text="Message"
+                        />
+                        <table:template>
+                            <Text
+                                id="_IDGenText133"
+                                text="{message}"
+                                wrapping="true"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:Table>
+            </VBox>
+            <beginButton />
+            <endButton>
+                <Button
+                    id="_IDGenButton46"
+                    icon="sap-icon://decline"
+                    class="redbtn"
+                    text="CLOSE"
+                    press=".onCloseValidationDialog"
+                />
+            </endButton>
+        </Dialog>
+    </App>
+</mvc:View>

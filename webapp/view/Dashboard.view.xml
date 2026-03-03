@@ -1,0 +1,406 @@
+<mvc:View controllerName="zsdlctool.controller.Dashboard"
+    xmlns:tnt="sap.tnt"
+    xmlns:table="sap.ui.table"
+    xmlns:unified="sap.ui.unified"
+    xmlns:simple="sap.gantt.simple"
+    xmlns:commons="sap.suite.ui.commons"
+    xmlns:cards="sap.f.cards"
+    xmlns:f2="sap.f"
+    xmlns:statusindicator="sap.suite.ui.commons.statusindicator"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page
+        id="pageDash"
+        class="page"
+    >
+        <customHeader>
+            <OverflowToolbar id="hdrs">
+                <Button
+                    id="btnMenu"
+                    icon="sap-icon://nav-back"
+                    press="navHome"
+                    class="editbtn"
+                />
+                <Title id="dev" text="Developer" titleStyle="H3" class="txt"></Title>
+                <Image
+                    id="sapLogo"
+                    src="./resources/sap/ui/documentation/sdk/images/logo_sap.png"
+                    height="100px"
+                    visible="false"
+                />
+                <ToolbarSpacer id="hdrSpacerg" />
+                <Title
+                    id="pgTitle"
+                    text="Dashboard"
+                    titleStyle="H3"
+                />
+                <ToolbarSpacer id="hdrSpacer0" />
+                <OverflowToolbarButton
+                    id="settings"
+                    text="Settings"
+                    icon="sap-icon://action-settings"
+                />
+                <Button
+                    id="notif"
+                    icon="sap-icon://bell"
+                />
+                <Avatar
+                    id="_IDGenAvatar1"
+                    src=""
+                    displaySize="XS"
+                    press=".onAvatarPressed"
+                    tooltip="Profile"
+                    initials="JG"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            id="_IDGenOverflowToolbarLayoutData"
+                            priority="NeverOverflow"
+                        />
+                    </layoutData>
+                </Avatar>
+            </OverflowToolbar>
+        </customHeader>
+        <content>
+        <Button id="_IDGenButton63" text="TEST" visible="false" press="callClaude('Hello')"></Button>
+            <SplitApp id="dashSplit">
+                <masterPages>
+                    <VBox
+                        id="_IDGenVBox72"
+                        width="100%"
+                    >
+                        <Title
+                            id="serFil"
+                            text="Search Filters"
+                            titleStyle="H3"
+                            class="txt sapUiSmallMargin"
+                        />
+                        <f:SimpleForm
+                            id="simpleForm"
+                            editable="true"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="3"
+                            labelSpanL="3"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="1"
+                            emptySpanL="1"
+                            emptySpanM="0"
+                            columnsXL="2"
+                            columnsL="2"
+                            columnsM="2"
+                            class=""
+                        >
+                            <!-- Platform -->
+                            <Label
+                                id="_IDGenLabel51"
+                                text="Platform"
+                                design="Bold"
+                                required="true"
+                            />
+                            <ComboBox id="inpPlatform">
+                                <items>
+                                    <core:ListItem id="bl" />
+                                    <core:ListItem
+                                        id="pA"
+                                        text="Platform A"
+                                        key="Platform A"
+                                    />
+                                    <core:ListItem
+                                        id="pB"
+                                        text="Platform B"
+                                        key="Platform B"
+                                    />
+                                </items>
+                            </ComboBox>
+
+                            <!-- Process Area -->
+                            <Label
+                                id="_IDGenLabel52"
+                                text="Project"
+                                design="Bold"
+                                required="true"
+                            />
+                            <ComboBox id="inpProcessArea">
+                                <items>
+                                    <core:ListItem id="bla" />
+                                    <core:ListItem
+                                        id="pc"
+                                        text="Project C"
+                                        key="Project C"
+                                    />
+                                    <core:ListItem
+                                        id="pd"
+                                        text="Project D"
+                                        key="Project D"
+                                    />
+                                </items>
+                            </ComboBox>
+
+                            <Label
+                                id="_IDGenLabel50"
+                                text="Ricef ID"
+                                design="Bold"
+                            />
+
+                            <Input id="inpRicef" />
+
+                            <!-- EMPTY LABEL TO PUSH BUTTONS RIGHT -->
+                            <Label
+                                id="_IDGenLabel53"
+                                text=""
+                            />
+
+                            <Button
+                                id="_IDGenButton50"
+                                text="SEARCH"
+                                class="bluebtn sapUiSmallMarginEnd"
+                                width="100%"
+                                press="onSearch"
+                            />
+                            <Button
+                                id="_IDGenButton51"
+                                text="RESET"
+                                class="redbtn"
+                                width="100%"
+                                press="onReset"
+                            />
+                        </f:SimpleForm>
+                    </VBox>
+                </masterPages>
+                <detailPages>
+                    <Panel id="dashP" backgroundDesign="Transparent">
+                        <VBox
+                            id="msgBox"
+                            width="100%"
+                            visible="true"
+                            height="100%"
+                        />
+                        <Panel
+                            id="dashTable"
+                            height="100%"
+                            visible="false"
+                            backgroundDesign="Transparent"
+                        >
+                            <headerToolbar>
+                                <OverflowToolbar
+                                    id="_IDGenOverflowToolbar6"
+                                    class="sapUiTinyMarginBottom"
+                                >
+                                    <Title
+                                        id="_IDGenTitle43"
+                                        text="Total Record(s): {= ${local>/records}.length }"
+                                        class="txt"
+                                        titleStyle="H3"
+                                    />
+
+                                    <ToolbarSpacer id="_IDGenToolbarSpacer4" />
+
+                                    <!-- Example: Settings Button -->
+                                    <Button
+                                        id="_IDGenButton58"
+                                        icon="sap-icon://customize"
+                                        class="edit"
+                                        press="onNavigateToStatus"
+                                        visible="false"
+                                    />
+
+                                    <!-- Export Menu -->
+                                    <MenuButton
+                                        id="_IDGenMenuButton"
+                                        icon="sap-icon://excel-attachment"
+                                        class="edit"
+                                        visible="false"
+                                    >
+                                        <menu>
+                                            <Menu id="_IDGenMenu">
+                                                <items>
+                                                    <MenuItem
+                                                        id="_IDGenMenuItem"
+                                                        text="Export as PDF"
+                                                    />
+                                                    <MenuItem
+                                                        id="_IDGenMenuItem1"
+                                                        text="Export as Excel"
+                                                    />
+                                                </items>
+                                            </Menu>
+                                        </menu>
+                                    </MenuButton>
+
+                                    <ViewSettingsDialog id="tblSettings" />
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <!-- <ObjectHeader
+                                id="fil1"
+                                title="Platform"
+                            />
+                            <ObjectAttribute
+                                id="fil"
+                                title="Process Area"
+                                text=""
+                                active="true"
+                            />
+                            <ObjectAttribute
+                                id="fil0"
+                                title="Process Area"
+                                text=""
+                                active="true"
+                            /> -->
+                            <VBox id="filBox">
+                            <Label id="tFil" text="FilterBy:" design="Bold"/>
+                            <Tokenizer id="token" tokenDelete="onTokenDelete" width="100%"></Tokenizer>
+                            </VBox>
+           
+                           <Table
+    id="reviewTable"
+    items="{local>/records}"
+    mode="None"
+    inset="false"
+>
+    <!-- COLUMNS -->
+    <columns>
+
+        <!-- RICEF ID -->
+        <Column id="_IDGenColumn1" hAlign="Center">
+            <header>
+                <Text id="_IDGenText" text="Ricef ID" />
+            </header>
+        </Column>
+
+        <!-- Intake -->
+        <Column id="_IDGenColumn2" hAlign="Center">
+            <header>
+                <Text id="_IDGenText1" text="Intake" />
+            </header>
+        </Column>
+
+        <!-- FDS -->
+        <Column id="_IDGenColumn3" hAlign="Center">
+            <header>
+                <Text id="_IDGenText2" text="FDS" />
+            </header>
+        </Column>
+
+        <!-- Prompt -->
+        <Column id="_IDGenColumn4" hAlign="Center">
+            <header>
+                <Text id="_IDGenText3" text="Prompt" />
+            </header>
+        </Column>
+
+        <!-- Code Generation -->
+        <Column id="_IDGenColumn5" hAlign="Center">
+            <header>
+                <Text id="_IDGenText4" text="Code Generation" />
+            </header>
+        </Column>
+
+        <!-- Code Review -->
+        <Column id="_IDGenColumn6" hAlign="Center">
+            <header>
+                <Text id="_IDGenText5" text="Code Review" />
+            </header>
+        </Column>
+
+        <!-- Technical Design -->
+        <Column id="_IDGenColumn7" hAlign="Center">
+            <header>
+                <Text id="_IDGenText6" text="Technical Design" />
+            </header>
+        </Column>
+
+        <!-- Unit Testing -->
+        <Column id="_IDGenColumn8" hAlign="Center">
+            <header>
+                <Text id="_IDGenText7" text="Unit Testing" />
+            </header>
+        </Column>
+
+    </columns>
+
+    <!-- ROW TEMPLATE -->
+    <items>
+        <ColumnListItem id="_IDGenColumnListItem" type="Navigation">
+
+            <!-- RICEF ID -->
+            <cells>
+                <Link id="_IDGenLink"
+                    text="{local>ricefId}"
+                    press="onNavigateToStatus"
+                />
+
+                <!-- Intake -->
+                <core:HTML id="_IDGenHTML"
+                    content="{path:'local>steps/0/status', formatter:'.formatCircleSvg'}"
+                    sanitizeContent="false"
+                />
+
+                <!-- FDS -->
+                <core:HTML id="_IDGenHTML1"
+                    content="{path:'local>steps/1/status', formatter:'.formatCircleSvg'}"
+                    sanitizeContent="false"
+                />
+
+                <!-- Prompt -->
+                <core:HTML id="_IDGenHTML2"
+                    content="{path:'local>steps/2/status', formatter:'.formatCircleSvg'}"
+                    sanitizeContent="false"
+                />
+
+                <!-- Code Generation -->
+                <core:HTML id="_IDGenHTML3"
+                    content="{path:'local>steps/3/status', formatter:'.formatCircleSvg'}"
+                    sanitizeContent="false"
+                />
+
+                <!-- Code Review -->
+                <core:HTML id="_IDGenHTML4"
+                    content="{path:'local>steps/4/status', formatter:'.formatCircleSvg'}"
+                    sanitizeContent="false"
+                />
+
+                <!-- Technical Design -->
+                <core:HTML id="_IDGenHTML5"
+                    content="{path:'local>steps/5/status', formatter:'.formatCircleSvg'}"
+                    sanitizeContent="false"
+                />
+
+                <!-- Unit Testing -->
+                <core:HTML id="_IDGenHTML6"
+                    content="{path:'local>steps/6/status', formatter:'.formatCircleSvg'}"
+                    sanitizeContent="false"
+                />
+            </cells>
+
+        </ColumnListItem>
+    </items>
+</Table>
+
+                        </Panel>
+                    </Panel>
+                </detailPages>
+            </SplitApp>
+
+            <f2:SidePanel
+                id="_IDGenSidePanel1"
+                sidePanelPosition="Left"
+                actionBarExpanded="true"
+                visible="false"
+            >
+                <f2:items>
+                    <f2:SidePanelItem
+                        id="_IDGenSidePanelItem"
+                        text="Search Filters"
+                    />
+                </f2:items>
+                <f2:mainContent />
+            </f2:SidePanel>
+        </content>
+    </Page>
+</mvc:View>
